@@ -2,30 +2,12 @@
   "name": {
     "description": "The name of the Kafka instance.",
     "type": "string",
-    "optional": false,
+    "optional": true,
     "i18n": {
       "zh-Hans": "Kafka 实例的名称。",
       "en-US": "The name of the Kafka instance."
-    }
-  },
-  "description": {
-    "description": "A brief description of the Kafka instance.",
-    "type": "string",
-    "optional": true,
-    "i18n": {
-      "zh-Hans": "Kafka 实例的简要描述。",
-      "en-US": "A brief description of the Kafka instance."
     },
     "default": ""
-  },
-  "zone_id": {
-    "description": "The zone ID of the instance.",
-    "type": "string",
-    "optional": false,
-    "i18n": {
-      "zh-Hans": "实例的可用区 ID。",
-      "en-US": "The zone ID of the instance."
-    }
   },
   "spec": {
     "description": "The spec of the instance.",
@@ -109,7 +91,7 @@
   },
   "topic_definitions": {
     "description": "Map of topic names to their configurations (partition_num, remark)",
-    "type": "map(object)",
+    "type": "map(object({\n    partition_num = optional(number, 1)\n    remark        = optional(string, \"\")\n  }))",
     "optional": true,
     "i18n": {
       "zh-Hans": "Topic 名称到其配置的映射（分区数、备注）",
@@ -119,7 +101,7 @@
   },
   "sasl_users": {
     "description": "Map of SASL usernames to their configurations (password, type)",
-    "type": "map(object)",
+    "type": "map(object({\n    password = string\n    type     = optional(string, \"plain\")\n  }))",
     "optional": true,
     "i18n": {
       "zh-Hans": "SASL 用户名到其配置的映射（密码、类型）",
@@ -129,12 +111,22 @@
   },
   "sasl_acls": {
     "description": "List of SASL ACL configurations",
-    "type": "list(object)",
+    "type": "list(object({\n    username                  = string\n    acl_resource_type         = string\n    acl_resource_name         = string\n    acl_resource_pattern_type = string\n    acl_operation_type        = string\n  }))",
     "optional": true,
     "i18n": {
       "zh-Hans": "SASL ACL 配置列表",
       "en-US": "List of SASL ACL configurations"
     },
     "default": "[]"
+  },
+  "kafka_instance_id": {
+    "description": "The id of the Kafka instance.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "Kafka 实例的 ID。",
+      "en-US": "The ID of the Kafka instance."
+    },
+    "default": ""
   }
 }

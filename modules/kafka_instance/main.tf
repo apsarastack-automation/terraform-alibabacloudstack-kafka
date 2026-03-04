@@ -5,17 +5,17 @@ data "alibabacloudstack_zones" "default" {
 }
 
 data "alibabacloudstack_alikafka_instances" "default" {
-  ids   = [coalesce(var.kafka_instance_id, "fake_id")]
+  ids = [coalesce(var.kafka_instance_id, "fake_id")]
 }
 
 locals {
   # Determine if we need to create a new instance
   create_instance = var.kafka_instance_id == ""
-  
+
   # Get the Kafka instance details (either newly created or existing)
   kafka_instance_id   = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].id : data.alibabacloudstack_alikafka_instances.default.ids[0]
   kafka_instance_name = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].name : data.alibabacloudstack_alikafka_instances.default.instances[0].name
-  
+
   # Get endpoints from the appropriate source
   sasl_plaintext_endpoint = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].sasl_plaintext_endpoint : data.alibabacloudstack_alikafka_instances.default.instances[0].sasl_plaintext_endpoint
   sasl_ssl_endpoint       = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].sasl_ssl_endpoint : data.alibabacloudstack_alikafka_instances.default.instances[0].sasl_ssl_endpoint
@@ -24,17 +24,17 @@ locals {
 # --- Kafka Instance Resource ---
 
 resource "alibabacloudstack_alikafka_instance" "default" {
-  count       = local.create_instance ? 1 : 0
-  name        = var.name
-  zone_id     = data.alibabacloudstack_zones.default.zones[0].id
-  spec        = var.spec
-  cup_type    = var.cpu_type
-  replicas    = var.replicas
-  disk_num    = var.disk_num
-  sasl        = var.sasl
-  plaintext   = var.plaintext
-  vswitch_id  = var.vswitch_id != "" ? var.vswitch_id : null
-  vpc_id      = var.vpc_id != "" ? var.vpc_id : null
+  count      = local.create_instance ? 1 : 0
+  name       = var.name
+  zone_id    = data.alibabacloudstack_zones.default.zones[0].id
+  spec       = var.spec
+  cup_type   = var.cpu_type
+  replicas   = var.replicas
+  disk_num   = var.disk_num
+  sasl       = var.sasl
+  plaintext  = var.plaintext
+  vswitch_id = var.vswitch_id != "" ? var.vswitch_id : null
+  vpc_id     = var.vpc_id != "" ? var.vpc_id : null
 }
 
 # --- Kafka Topic Resources ---

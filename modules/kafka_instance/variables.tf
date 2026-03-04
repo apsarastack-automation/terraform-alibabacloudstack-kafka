@@ -8,10 +8,6 @@ variable "name" {
   description = "The name of the Kafka instance."
   type        = string
   default     = ""
-  validation {
-    condition     = var.kafka_instance_id != "" || var.name != ""
-    error_message = "Either 'kafka_instance_id' (to use an existing instance) or 'name' (to create a new one) must be set. Both cannot be empty/null."
-  }
 }
 
 variable "spec" {

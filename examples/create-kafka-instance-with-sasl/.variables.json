@@ -8,16 +8,6 @@
       "en-US": "The name of the Kafka instance to create."
     }
   },
-  "zone_id": {
-    "description": "The zone ID of the instance.",
-    "type": "string",
-    "optional": true,
-    "i18n": {
-      "zh-Hans": "实例的可用区ID。",
-      "en-US": "The zone ID of the instance."
-    },
-    "default": ""
-  },
   "spec": {
     "description": "The spec of the instance.",
     "type": "string",
@@ -40,7 +30,7 @@
   },
   "topic_definitions": {
     "description": "Map of topic names to their configurations (partition_num, remark)",
-    "type": "map(object)",
+    "type": "map(object({\n    partition_num = optional(number, 1)\n    remark        = optional(string, \"\")\n  }))",
     "optional": true,
     "i18n": {
       "zh-Hans": "Topic名称到配置的映射（分区数、备注）",
@@ -50,7 +40,7 @@
   },
   "sasl_users": {
     "description": "Map of SASL usernames to their configurations (password, type)",
-    "type": "map(object)",
+    "type": "map(object({\n    password = string\n    type     = optional(string, \"scram\")\n  }))",
     "optional": true,
     "i18n": {
       "zh-Hans": "SASL用户名到配置的映射（密码、类型）",
@@ -60,7 +50,7 @@
   },
   "sasl_acls": {
     "description": "List of SASL ACL configurations",
-    "type": "list(object)",
+    "type": "list(object({\n    username                  = string\n    acl_resource_type         = string\n    acl_resource_name         = string\n    acl_resource_pattern_type = string\n    acl_operation_type        = string\n  }))",
     "optional": true,
     "i18n": {
       "zh-Hans": "SASL ACL配置列表",
