@@ -1,0 +1,37 @@
+{
+  "kafka_instance_id": {
+    "description": "The ID of the Kafka instance.",
+    "i18n": {
+      "zh-Hans": "Kafka实例的ID。",
+      "en-US": "The ID of the Kafka instance."
+    }
+  },
+  "kafka_instance_name": {
+    "description": "The name of the Kafka instance.",
+    "i18n": {
+      "zh-Hans": "Kafka实例的名称。",
+      "en-US": "The name of the Kafka instance."
+    }
+  },
+  "kafka_topic_names": {
+    "description": "The names of the Kafka topics.",
+    "i18n": {
+      "zh-Hans": "Kafka Topic的名称列表。",
+      "en-US": "The names of the Kafka topics."
+    }
+  },
+  "sasl_plaintext_endpoint": {
+    "description": "The SASL plaintext endpoint of the instance.",
+    "i18n": {
+      "zh-Hans": "实例的SASL明文接入点。",
+      "en-US": "The SASL plaintext endpoint of the instance."
+    }
+  },
+  "sasl_ssl_endpoint": {
+    "description": "The SASL SSL endpoint of the instance.",
+    "i18n": {
+      "zh-Hans": "实例的SASL SSL接入点。",
+      "en-US": "The SASL SSL endpoint of the instance."
+    }
+  }
+}

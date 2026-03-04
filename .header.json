@@ -1,0 +1,14 @@
+{
+  "title": {
+    "zh-Hans": "Kafka实例集群模块",
+    "en-US": "Kafka Instance Cluster Module"
+  },
+  "overview": {
+    "zh-Hans": "该模块用于在阿里云 Stack 上创建消息队列 Kafka 实例、Topic 和 SASL 用户，支持VPC配置、动态Topic定义和访问控制管理。",
+    "en-US": "This module is used to create Message Queue Kafka instances, topics, and SASL users on Alibaba Cloud Stack, supporting VPC configuration, dynamic topic definitions, and access control management."
+  },
+  "description": {
+    "zh-Hans": "用于创建Kafka实例、Topic、SASL用户和ACL的Terraform模块",
+    "en-US": "Terraform module for creating Kafka instances, topics, SASL users, and ACLs"
+  }
+}

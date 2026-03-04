@@ -1,0 +1,140 @@
+{
+  "name": {
+    "description": "The name of the Kafka instance.",
+    "type": "string",
+    "optional": false,
+    "i18n": {
+      "zh-Hans": "Kafka 实例的名称。",
+      "en-US": "The name of the Kafka instance."
+    }
+  },
+  "description": {
+    "description": "A brief description of the Kafka instance.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "Kafka 实例的简要描述。",
+      "en-US": "A brief description of the Kafka instance."
+    },
+    "default": ""
+  },
+  "zone_id": {
+    "description": "The zone ID of the instance.",
+    "type": "string",
+    "optional": false,
+    "i18n": {
+      "zh-Hans": "实例的可用区 ID。",
+      "en-US": "The zone ID of the instance."
+    }
+  },
+  "spec": {
+    "description": "The spec of the instance.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "实例的规格。",
+      "en-US": "The spec of the instance."
+    },
+    "default": "Broker4C16G"
+  },
+  "cpu_type": {
+    "description": "The CPU type of the resource.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "资源的 CPU 类型。",
+      "en-US": "The CPU type of the resource."
+    },
+    "default": "Intel"
+  },
+  "replicas": {
+    "description": "Number of brokers.",
+    "type": "number",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "Broker 数量。",
+      "en-US": "Number of brokers."
+    },
+    "default": "3"
+  },
+  "disk_num": {
+    "description": "Number of disks per Broker.",
+    "type": "number",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "每个 Broker 的磁盘数。",
+      "en-US": "Number of disks per Broker."
+    },
+    "default": "2"
+  },
+  "sasl": {
+    "description": "Enable SASL Access Point Type.",
+    "type": "bool",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "是否启用 SASL 接入点类型。",
+      "en-US": "Enable SASL Access Point Type."
+    },
+    "default": "false"
+  },
+  "plaintext": {
+    "description": "Enable PLAINTEXT Access Point Type.",
+    "type": "bool",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "是否启用 PLAINTEXT 接入点类型。",
+      "en-US": "Enable PLAINTEXT Access Point Type."
+    },
+    "default": "true"
+  },
+  "vswitch_id": {
+    "description": "The ID of an existing VSwitch to attach.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要附加的现有虚拟交换机（VSwitch）的ID。",
+      "en-US": "The ID of an existing VSwitch to attach."
+    },
+    "default": ""
+  },
+  "vpc_id": {
+    "description": "The ID of an existing VPC.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "现有 VPC 的 ID。",
+      "en-US": "The ID of an existing VPC."
+    },
+    "default": ""
+  },
+  "topic_definitions": {
+    "description": "Map of topic names to their configurations (partition_num, remark)",
+    "type": "map(object)",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "Topic 名称到其配置的映射（分区数、备注）",
+      "en-US": "Map of topic names to their configurations (partition_num, remark)"
+    },
+    "default": "{}"
+  },
+  "sasl_users": {
+    "description": "Map of SASL usernames to their configurations (password, type)",
+    "type": "map(object)",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "SASL 用户名到其配置的映射（密码、类型）",
+      "en-US": "Map of SASL usernames to their configurations (password, type)"
+    },
+    "default": "{}"
+  },
+  "sasl_acls": {
+    "description": "List of SASL ACL configurations",
+    "type": "list(object)",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "SASL ACL 配置列表",
+      "en-US": "List of SASL ACL configurations"
+    },
+    "default": "[]"
+  }
+}

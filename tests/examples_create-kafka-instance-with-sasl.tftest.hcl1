@@ -1,0 +1,36 @@
+run "validate" {
+  command = apply
+  module {
+    source = "../examples/create-kafka-instance-with-sasl"
+  }
+  variables {
+    instance_name = "tfkafka2"
+    topic_definitions = {
+      secure_topic = { partition_num = 6, remark = "Secure topic" }
+    }
+    sasl_users = {
+      testuser = { password = "TestPassword123!", type = "scram" }
+    }
+    sasl_acls = [
+      {
+        username                  = "testuser"
+        acl_resource_type         = "Topic"
+        acl_resource_name         = "secure_topic"
+        acl_resource_pattern_type = "LITERAL"
+        acl_operation_type        = "Write"
+      }
+    ]
+  }
+  assert {
+    condition     = output.kafka_instance_id != ""
+    error_message = "Kafka instance creation failed"
+  }
+  assert {
+    condition     = length(output.kafka_topic_names) == 1
+    error_message = "The number of topics does not match"
+  }
+  assert {
+    condition     = length(output.sasl_user_ids) == 1
+    error_message = "SASL user should be created"
+  }
+}
