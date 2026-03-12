@@ -37,5 +37,25 @@
       "en-US": "Map of topic names to their configurations (partition_num, remark)"
     },
     "default": "{}"
+  },
+  "sasl_users": {
+    "description": "Map of SASL usernames to their configurations (password, type)",
+    "type": "map(object({\n    password = string\n    type     = optional(string, \"scram\")\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "SASL用户名到配置的映射（密码、类型）",
+      "en-US": "Map of SASL usernames to their configurations (password, type)"
+    },
+    "default": "{}"
+  },
+  "sasl_acls": {
+    "description": "List of SASL ACL configurations",
+    "type": "list(object({\n    username                  = string\n    acl_resource_type         = string\n    acl_resource_name         = string\n    acl_resource_pattern_type = string\n    acl_operation_type        = string\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "SASL ACL配置列表",
+      "en-US": "List of SASL ACL configurations"
+    },
+    "default": "[]"
   }
 }

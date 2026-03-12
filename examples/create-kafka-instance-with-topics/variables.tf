@@ -23,3 +23,24 @@ variable "topic_definitions" {
   }))
   default = {}
 }
+
+variable "sasl_users" {
+  description = "Map of SASL usernames to their configurations (password, type)"
+  type = map(object({
+    password = string
+    type     = optional(string, "scram")
+  }))
+  default = {}
+}
+
+variable "sasl_acls" {
+  description = "List of SASL ACL configurations"
+  type = list(object({
+    username                  = string
+    acl_resource_type         = string
+    acl_resource_name         = string
+    acl_resource_pattern_type = string
+    acl_operation_type        = string
+  }))
+  default = []
+}

@@ -33,5 +33,12 @@
       "zh-Hans": "实例的SASL SSL接入点。",
       "en-US": "The SASL SSL endpoint of the instance."
     }
+  },
+  "sasl_user_ids": {
+    "description": "The IDs of the created SASL users.",
+    "i18n": {
+      "zh-Hans": "创建的SASL用户的ID。",
+      "en-US": "The IDs of the created SASL users."
+    }
   }
 }

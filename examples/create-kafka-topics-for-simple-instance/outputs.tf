@@ -22,8 +22,3 @@ output "sasl_ssl_endpoint" {
   description = "The SASL SSL endpoint of the instance."
   value       = module.kafka_instance.sasl_ssl_endpoint
 }
-
-output "sasl_user_ids" {
-  description = "The IDs of the created SASL users."
-  value       = module.kafka_instance.sasl_user_ids
-}

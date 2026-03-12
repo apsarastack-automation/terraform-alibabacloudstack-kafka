@@ -12,13 +12,6 @@ locals {
   # Determine if we need to create a new instance
   create_instance = var.kafka_instance_id == ""
 
-  # Get the Kafka instance details (either newly created or existing)
-  kafka_instance_id   = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].id : data.alibabacloudstack_alikafka_instances.default.ids[0]
-  kafka_instance_name = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].name : data.alibabacloudstack_alikafka_instances.default.instances[0].name
-
-  # Get endpoints from the appropriate source
-  sasl_plaintext_endpoint = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].sasl_plaintext_endpoint : data.alibabacloudstack_alikafka_instances.default.instances[0].sasl_plaintext_endpoint
-  sasl_ssl_endpoint       = local.create_instance ? alibabacloudstack_alikafka_instance.default[0].sasl_ssl_endpoint : data.alibabacloudstack_alikafka_instances.default.instances[0].sasl_ssl_endpoint
 }
 
 # --- Kafka Instance Resource ---
@@ -35,6 +28,24 @@ resource "alibabacloudstack_alikafka_instance" "default" {
   plaintext  = var.plaintext
   vswitch_id = var.vswitch_id != "" ? var.vswitch_id : null
   vpc_id     = var.vpc_id != "" ? var.vpc_id : null
+
+  lifecycle {
+    precondition {
+      condition     = !local.create_instance || var.name != "" # 创建时 name 必须非空
+      error_message = "When creating a new Kafka instance (kafka_instance_id is empty), 'name' must be provided."
+    }
+  }
+}
+
+locals {
+
+  kafka_instance_id = local.create_instance ? try(alibabacloudstack_alikafka_instance.default[0].id, "") : data.alibabacloudstack_alikafka_instances.default.ids[0]
+
+  kafka_instance_name = local.create_instance ? try(alibabacloudstack_alikafka_instance.default[0].name, "") : data.alibabacloudstack_alikafka_instances.default.instances[0].name
+
+  sasl_plaintext_endpoint = local.create_instance ? try(alibabacloudstack_alikafka_instance.default[0].sasl_plaintext_endpoint, []) : data.alibabacloudstack_alikafka_instances.default.instances[0].sasl_plaintext_endpoint
+
+  sasl_ssl_endpoint = local.create_instance ? try(alibabacloudstack_alikafka_instance.default[0].sasl_ssl_endpoint, []) : data.alibabacloudstack_alikafka_instances.default.instances[0].sasl_ssl_endpoint
 }
 
 # --- Kafka Topic Resources ---
@@ -48,8 +59,6 @@ resource "alibabacloudstack_alikafka_topic" "default" {
   remark        = each.value.remark
   local_topic   = true
   compact_topic = false
-
-  depends_on = [alibabacloudstack_alikafka_instance.default]
 }
 
 # --- Kafka SASL User Resources ---

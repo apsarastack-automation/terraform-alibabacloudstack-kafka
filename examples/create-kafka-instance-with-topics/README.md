@@ -1,23 +1,45 @@
-# Kafka Instance with Topics
+# Kafka Instance with SASL Authentication
 
-This example creates a new Kafka instance with multiple topics.
+This example creates a new Kafka instance with SASL authentication enabled, including topics, SASL users, and ACLs.
 
 ## Usage
 
 1. Configure variables (via `terraform.tfvars` or CLI):
    ```hcl
-   instance_name = "my-kafka-instance"
+   instance_name = "my-secure-kafka"
    zone_id       = "cn-hangzhou-a"
    topic_definitions = {
-     user_topic = {
-       partition_num = 12
-       remark        = "User events topic"
-     }
-     order_topic = {
+     secure_topic = {
        partition_num = 8
-       remark        = "Order events topic"
+       remark        = "Secure topic for SASL"
      }
    }
+   sasl_users = {
+     producer = {
+       password = "SecurePassword123!"
+       type     = "scram"
+     }
+     consumer = {
+       password = "SecurePassword456!"
+       type     = "scram"
+     }
+   }
+   sasl_acls = [
+     {
+       username                  = "producer"
+       acl_resource_type         = "Topic"
+       acl_resource_name         = "secure_topic"
+       acl_resource_pattern_type = "LITERAL"
+       acl_operation_type        = "Write"
+     },
+     {
+       username                  = "consumer"
+       acl_resource_type         = "Topic"
+       acl_resource_name         = "secure_topic"
+       acl_resource_pattern_type = "LITERAL"
+       acl_operation_type        = "Read"
+     }
+   ]
    ```
 2. Run:
    ```bash
@@ -55,30 +77,20 @@ This example creates a new Kafka instance with multiple topics.
 |------|------|
 | Kafka instance | alibabacloudstack_alikafka_instance |
 | Kafka topics | alibabacloudstack_alikafka_topic |
+| Kafka SASL users | alibabacloudstack_alikafka_sasl_user |
+| Kafka SASL ACLs | alibabacloudstack_alikafka_sasl_acl |
 
 ## Input Variables
 
 | Name | Description | Type | Example | Required |
 |------|-------------|------|---------|----------|
-| instance_name | Name of the new Kafka instance to create. | string | "tfkafka1" | Yes |
+| instance_name | Name of the new Kafka instance to create. | string | "tfkafka-sasl" | Yes |
 | zone_id | The zone ID of the instance. | string | "cn-hangzhou-a" | No |
 | spec | The spec of the instance. | string | "Broker4C16G" | No |
 | cpu_type | The CPU type of the resource. | string | "Intel" | No |
 | topic_definitions | Map of topic names to their configurations. | map(object) | See below | No |
-
-Example `topic_definitions`:
-```hcl
-{
-  topic1 = {
-    partition_num = 12
-    remark        = "Topic for application events"
-  }
-  topic2 = {
-    partition_num = 6
-    remark        = "Topic for logs"
-  }
-}
-```
+| sasl_users | Map of SASL usernames to their configurations. | map(object) | See below | No |
+| sasl_acls | List of SASL ACL configurations. | list(object) | See below | No |
 
 ## Output Variables
 
@@ -89,8 +101,10 @@ Example `topic_definitions`:
 | kafka_topic_names | List of created topic names. |
 | sasl_plaintext_endpoint | SASL plaintext endpoint. |
 | sasl_ssl_endpoint | SASL SSL endpoint. |
+| sasl_user_ids | IDs of created SASL users. |
 
 ## Notes
 
-- This example creates a new Kafka instance and topics.
-- Once a topic is created, its partition number cannot be reduced (only increased).
+- This example creates a Kafka instance with SASL authentication enabled.
+- SASL users and ACLs provide fine-grained access control.
+- The `type` for SASL users can be `plain` or `scram`.

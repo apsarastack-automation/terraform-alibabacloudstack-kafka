@@ -1,23 +1,45 @@
-# 带 Topic 的 Kafka 实例
+# 带 SASL 认证的 Kafka 实例
 
-本示例用于创建一个新的 Kafka 实例及其 Topic。
+本示例用于创建一个启用 SASL 认证的 Kafka 实例，包括 Topic、SASL 用户和 ACL。
 
 ## 使用方法
 
 1. 通过 `terraform.tfvars` 或命令行配置变量：
    ```hcl
-   instance_name = "my-kafka-instance"
+   instance_name = "my-secure-kafka"
    zone_id       = "cn-hangzhou-a"
    topic_definitions = {
-     user_topic = {
-       partition_num = 12
-       remark        = "用户事件 Topic"
-     }
-     order_topic = {
+     secure_topic = {
        partition_num = 8
-       remark        = "订单事件 Topic"
+       remark        = "SASL 安全 Topic"
      }
    }
+   sasl_users = {
+     producer = {
+       password = "SecurePassword123!"
+       type     = "scram"
+     }
+     consumer = {
+       password = "SecurePassword456!"
+       type     = "scram"
+     }
+   }
+   sasl_acls = [
+     {
+       username                  = "producer"
+       acl_resource_type         = "Topic"
+       acl_resource_name         = "secure_topic"
+       acl_resource_pattern_type = "LITERAL"
+       acl_operation_type        = "Write"
+     },
+     {
+       username                  = "consumer"
+       acl_resource_type         = "Topic"
+       acl_resource_name         = "secure_topic"
+       acl_resource_pattern_type = "LITERAL"
+       acl_operation_type        = "Read"
+     }
+   ]
    ```
 2. 执行以下命令：
    ```bash
@@ -55,30 +77,20 @@
 |------|------|
 | Kafka 实例 | alibabacloudstack_alikafka_instance |
 | Kafka Topic | alibabacloudstack_alikafka_topic |
+| Kafka SASL 用户 | alibabacloudstack_alikafka_sasl_user |
+| Kafka SASL ACL | alibabacloudstack_alikafka_sasl_acl |
 
 ## 输入变量
 
 | 名称 | 描述 | 类型 | 示例值 | 必需 |
 |------|------|------|--------|------|
-| instance_name | 要创建的新 Kafka 实例名称。 | string | "tfkafka1" | 是 |
+| instance_name | 要创建的新 Kafka 实例名称。 | string | "tfkafka-sasl" | 是 |
 | zone_id | 实例的可用区 ID。 | string | "cn-hangzhou-a" | 否 |
 | spec | 实例规格。 | string | "Broker4C16G" | 否 |
 | cpu_type | 资源的 CPU 类型。 | string | "Intel" | 否 |
-| topic_definitions | Topic 名称到配置的映射。 | map(object) | 见下方示例 | 否 |
-
-`topic_definitions` 示例：
-```hcl
-{
-  topic1 = {
-    partition_num = 12
-    remark        = "应用事件 Topic"
-  }
-  topic2 = {
-    partition_num = 6
-    remark        = "日志 Topic"
-  }
-}
-```
+| topic_definitions | Topic 名称到配置的映射。 | map(object) | 见示例 | 否 |
+| sasl_users | SASL 用户名到配置的映射。 | map(object) | 见示例 | 否 |
+| sasl_acls | SASL ACL 配置列表。 | list(object) | 见示例 | 否 |
 
 ## 输出变量
 
@@ -89,8 +101,10 @@
 | kafka_topic_names | 创建的 Topic 名称列表。 |
 | sasl_plaintext_endpoint | SASL 明文接入点。 |
 | sasl_ssl_endpoint | SASL SSL 接入点。 |
+| sasl_user_ids | 创建的 SASL 用户 ID。 |
 
 ## 注意事项
 
-- 本示例创建新的 Kafka 实例和 Topic。
-- Topic 创建后，分区数不能减少（只能增加）。
+- 本示例创建启用 SASL 认证的 Kafka 实例。
+- SASL 用户和 ACL 提供细粒度的访问控制。
+- SASL 用户的 `type` 可以是 `plain` 或 `scram`。
